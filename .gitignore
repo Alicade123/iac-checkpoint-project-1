@@ -1,0 +1,17 @@
+# Local Terraform working directory (providers are downloaded here by `terraform init`)
+.terraform/
+
+# Terraform state files - may contain sensitive data, never commit them
+*.tfstate
+*.tfstate.*
+
+# Saved plan files
+*.tfplan
+
+# Your personal variable values - copy terraform.tfvars.example to create it
+*.tfvars
+!*.tfvars.example
+
+# Crash logs
+crash.log
+crash.*.log

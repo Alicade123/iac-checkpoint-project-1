@@ -1,0 +1,24 @@
+# -----------------------------------------------------------------------------
+# terraform.tfvars.example
+#
+# This is an EXAMPLE file. To use it:
+#   1. Copy it:   cp terraform.tfvars.example terraform.tfvars
+#   2. Edit the values in terraform.tfvars to match your environment.
+#
+# Never put AWS credentials or other secrets in this file.
+# -----------------------------------------------------------------------------
+
+aws_region   = "af-south-1"
+project_name = "tf-checkpoint"
+
+vpc_cidr           = "10.0.0.0/16"
+public_subnet_cidr = "10.0.1.0/24"
+
+# Replace with a valid AMI ID for your chosen region (see the README for how to find one).
+ami_id = "ami-xxxxxxxxxxxxxxxxx"
+
+# Optional: name of an existing EC2 key pair in your region (needed for SSH access).
+# key_name = "my-key-pair"
+
+# Restrict SSH access to your own public IP address, e.g. "203.0.113.10/32".
+allowed_ssh_cidr = "0.0.0.0/0"
