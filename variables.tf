@@ -39,3 +39,15 @@ variable "allowed_ssh_cidr" {
   type        = string
   default     = "0.0.0.0/0"
 }
+
+variable "allowed_http_cidr" {
+  description = "The IPv4 CIDR block that is allowed to connect over HTTP (port 80). Restrict this to your own IP, e.g. 203.0.113.10/32."
+  type        = string
+  default     = "0.0.0.0/0"
+}
+
+variable "instance_type" {
+  description = "The type of EC2 instance to launch."
+  type        = string
+  default     = "t3.micro"
+}

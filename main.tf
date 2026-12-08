@@ -96,6 +96,20 @@ resource "aws_vpc_security_group_ingress_rule" "ssh" {
   }
 }
 
+resource "aws_vpc_security_group_ingress_rule" "http" {
+  security_group_id = aws_security_group.web.id
+  description       = "Allow HTTP"
+  cidr_ipv4         = var.allowed_http_cidr
+  from_port         = 80
+  to_port           = 80
+  ip_protocol       = "tcp"
+
+  tags = {
+    Name    = "${var.project_name}-allow-http"
+    project = var.project_name
+  }
+}
+
 resource "aws_vpc_security_group_egress_rule" "all_outbound" {
   security_group_id = aws_security_group.web.id
   description       = "Allow all outbound traffic"
@@ -113,7 +127,7 @@ resource "aws_vpc_security_group_egress_rule" "all_outbound" {
 # -----------------------------------------------------------------------------
 resource "aws_instance" "web" {
   ami           = var.ami_id
-  instance_type = "t3.micro" # Small, low-cost instance type.
+  instance_type = var.instance_type # Small, low-cost instance type.
   key_name      = var.key_name
 
   subnet_id = aws_subnet.subnet-1.id

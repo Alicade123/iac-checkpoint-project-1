@@ -6,7 +6,7 @@
 #   2. Edit the values in terraform.tfvars to match your environment.
 #
 # Never put AWS credentials or other secrets in this file.
-# -----------------------------------------------------------------------------
+# ------------------------------------------cp terraform.tfvars.example terraform.tfvars-----------------------------------
 
 aws_region   = "af-south-1"
 project_name = "tf-checkpoint"
